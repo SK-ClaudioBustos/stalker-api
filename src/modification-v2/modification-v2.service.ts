@@ -36,7 +36,10 @@ export class ModificationV2Service {
     const validJuegoValues = Object.values(JuegoEnum);
     const validTipoValues = Object.values(TipoEnum);
 
-    if (!validJuegoValues.includes(juego) || !validTipoValues.includes(tipo)) {
+    if (
+      (juego && !validJuegoValues.includes(juego)) ||
+      (tipo && !validTipoValues.includes(tipo))
+    ) {
       throw new BadRequestException('Valores inválidos para juego o tipo');
     }
 
@@ -49,31 +52,32 @@ export class ModificationV2Service {
           isStandalone,
         },
       });
+
+      const where = {
+        tipo,
+        juego,
+        isStandalone,
+      };
+
       const results = await this.prisma.modifications.findMany({
-        where: {
-          tipo,
-          juego,
-          isStandalone,
-        },
+        where,
         select: {
           id: true,
           titulo: true,
           portadaPath: true,
         },
       });
+
       const response: ModificationsListOutput = {
         modificationsCount: results.length,
         modifications: results,
       };
-
       return response;
     } catch (error) {
       this.logger.error(
         `Error al obtener las modificaciones: ${error.message}`,
       );
-      throw new InternalServerErrorException(
-        'Error al obtener las modificaciones',
-      );
+      throw error;
     }
   }
 

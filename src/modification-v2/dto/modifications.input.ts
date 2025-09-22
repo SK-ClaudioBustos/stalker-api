@@ -14,12 +14,14 @@ registerEnumType(TipoEnum, {
 
 @InputType()
 export class FindModificationsParams {
-  @Field(() => JuegoEnum)
+  @Field(() => JuegoEnum, { nullable: true })
   @IsEnum(JuegoEnum)
+  @IsOptional()
   juego: JuegoEnum;
 
-  @Field(() => TipoEnum)
+  @Field(() => TipoEnum, { nullable: true })
   @IsEnum(TipoEnum)
+  @IsOptional()
   tipo: TipoEnum;
 
   @Field(() => Boolean, { nullable: true })
