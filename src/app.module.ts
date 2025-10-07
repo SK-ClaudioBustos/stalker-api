@@ -3,6 +3,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { GraphQLModule } from '@nestjs/graphql';
 import { join } from 'path';
+import { ChatModule } from './chat/chat.module';
 import { PubsubModule } from './common/pubsub/pubsub.module';
 import { ModificationV2Module } from './modification-v2/modification-v2.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -25,8 +26,8 @@ import { PrismaModule } from './prisma/prisma.module';
     }),
     ModificationV2Module,
     PubsubModule,
+    ChatModule,
   ],
   controllers: [],
-  providers: [],
 })
 export class AppModule {}
