@@ -1,4 +1,5 @@
 import { Field, ObjectType } from '@nestjs/graphql';
+import { IsString } from 'class-validator';
 
 @ObjectType()
 export class Message {
@@ -7,4 +8,12 @@ export class Message {
 
   @Field(() => String)
   message: string;
+
+  @IsString()
+  @Field(() => String)
+  to: string;
+
+  @IsString()
+  @Field(() => String)
+  dateTime: String;
 }

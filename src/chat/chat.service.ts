@@ -11,12 +11,14 @@ export class ChatService {
 
   async sendMessage(args: CreateMessage) {
     try {
-      const { from, message, to } = args;
+      const { from, message, to, dateTime } = args;
       const channel = `publishMessage_${to}`;
       await this.pubsub.publish(channel, {
         publishMessage: {
           from,
           message,
+          dateTime,
+          to
         },
       });
       return true;
