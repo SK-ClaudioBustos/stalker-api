@@ -2,7 +2,7 @@ import { Field, ObjectType } from '@nestjs/graphql';
 import { IsString } from 'class-validator';
 
 @ObjectType()
-export class Message {
+export class MessageDataOutput {
   @Field(() => String)
   from: string;
 
@@ -15,5 +15,27 @@ export class Message {
 
   @IsString()
   @Field(() => String)
-  dateTime: String;
+  dateTime: string;
+
+  @IsString()
+  @Field(() => String)
+  id: string;
+}
+
+@ObjectType()
+export class CreateMessageOutput {
+  @IsString()
+  @Field(() => String)
+  id: string;
+}
+
+@ObjectType()
+export class ActiveUsersOutput {
+  @IsString()
+  @Field(() => String)
+  id: string;
+
+  @IsString()
+  @Field(() => String)
+  userName: string;
 }

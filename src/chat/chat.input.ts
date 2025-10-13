@@ -2,7 +2,7 @@ import { Field, InputType } from '@nestjs/graphql';
 import { IsString } from 'class-validator';
 
 @InputType()
-export class CreateMessage {
+export class CreateMessageInput {
   @IsString()
   @Field(() => String)
   from: string;
